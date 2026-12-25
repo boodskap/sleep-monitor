@@ -34,7 +34,7 @@ The case is 83 × 111 × 26 mm. The mount behind it turns it 45° downward. The 
 
 ![The unit on the wall, 1 m above the mattress at the head of the bed, pointing 45 degrees down toward the chest](docs/images/where_it_goes.png)
 
-This is how [Seeed describes it](https://wiki.seeedstudio.com/getting_started_with_mr60bha2_mmwave_kit/) for its radar: 1 m above the head of the bed, tilted 45° down toward the middle of the bed, with no more than 1.5 m to the chest. Some shops also give 0.4 m as the least distance.
+This is how [Seeed describes it](https://wiki.seeedstudio.com/getting_started_with_mr60bha2_mmwave_kit/) for its radar: 1 m above the head of the bed, tilted 45° down toward the middle of the bed, with no more than 1.5 m to the chest. The least distance in its [data sheet](https://files.seeedstudio.com/wiki/mmwave-for-xiao/mr60/datasheet/MR60BHA2_Breathing_and_Heartbeat_Module.pdf) is 0.4 m. It claims 90 % accuracy for both rates, which we have not tested.
 
 - **Use screws and wall plugs, never tape.** It hangs over somebody's head.
 - Turn the bar over the battery pack every time. If the pack's latch lets go, the bar should still catch it.
@@ -68,7 +68,7 @@ Buy the **MR60BHA2**. The MR60FDA2 looks alike, but it looks for falls and does 
 ## Printing
 
 > [!TIP]
-> **Measure the radar kit before you print.** Seeed gives no size for it that we could find. We took 54 × 35 × 22 mm from a review, with the radar behind the large front face. If yours differs, change `kit_l`, `kit_w` and `kit_h` in [`case.part.txt`](hardware/source/case.part.txt). It holds kits up to that size. For the contacts and the charger board, change `contact_l` and `contact_w` there and `board_l` in [`pack.part.txt`](hardware/source/pack.part.txt). The pack is made for a cell of 50 × 34 × 10 mm. Do not press in a larger one.
+> **Measure the radar kit before you print.** Seeed's data sheet gives only the bare radar inside (25 × 31.5 mm), not the kit. We took 54 × 35 × 22 mm from a review, with the radar behind the large front face. If yours differs, change `kit_l`, `kit_w` and `kit_h` in [`case.part.txt`](hardware/source/case.part.txt). It holds kits up to that size. For the contacts and the charger board, change `contact_l` and `contact_w` there and `board_l` in [`pack.part.txt`](hardware/source/pack.part.txt). The pack is made for a cell of 50 × 34 × 10 mm. Do not press in a larger one.
 
 Use PETG with 4 walls and 0.2 mm layers. Nothing needs supports, and the files already lie the right way up. Do not use PLA: the electronics are always warm.
 
@@ -98,7 +98,7 @@ Also as a [PDF to print](docs/wiring_diagram.pdf).
 | 470 µF capacitor | Between VOUT+ and VOUT−, stripe to VOUT− |
 | D7 of the radar kit, through a 1 kΩ resistor | XIAO nRF52840 D7 |
 
-The radar kit has a small board of its own inside, a XIAO **ESP32-C6**. The three wires go to that board's pads 5V, GND and D7. D7 is where the radar speaks, and our board only listens in, so the small board stays where it is.
+The radar kit has a small board of its own inside, a XIAO **ESP32-C6**. The three wires go to that board's pads 5V, GND and D7. D7 is where the radar speaks, and our board only listens in, so the small board stays where it is. Seeed's [circuit drawing](https://files.seeedstudio.com/wiki/mmwave-for-xiao/mr60/sch/mmWave_Sensor_SCH_V1.0.pdf) shows these connections.
 
 The two diodes pass on whichever voltage is higher, so the battery takes over at once in a power cut. The other 1 kΩ resistor drains an idle charger, so that a power cut is noticed quickly. Leave D1 to D6 and D8 to D10 of the nRF52840 board free of wires. Its BAT pads are underneath: solder that lead before the radio board covers them.
 
