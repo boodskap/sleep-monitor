@@ -1,0 +1,86 @@
+{
+ "model": "model.json",
+ "out": "../../docs/images",
+ "looks": {
+  "case": "white",
+  "lid": "white",
+  "tilt": "teal",
+  "pack": "blue",
+  "cover": "blue",
+  "lock": "grey",
+  "cell": "lipo",
+  "radio": "xiao_radio:90:y",
+  "boost": "board",
+  "charger": "pcb",
+  "kit": "frame",
+  "plug": "black"
+ },
+ "cutaway": {
+  "turn": {
+   "x": 135
+  },
+  "cut": ["case", "lid", "pack", "cover", "tilt", "wall"],
+  "plane": {
+   "axis": "x",
+   "at": 20,
+   "remove": "+"
+  },
+  "view": [1, -0.55, 0.12],
+  "scene": [
+   {
+    "name": "wall",
+    "box": [130, 8, 150],
+    "at": [0, 16, 32],
+    "look": "wall",
+    "upright": true
+   },
+   {
+    "name": "cable",
+    "cylinder": [1.9, 28],
+    "axis": "y",
+    "at": [28.4, 109.5, 11.1],
+    "look": "black"
+   }
+  ],
+  "labels": {
+   "kit": ["Radar kit", "looks out through the lid"],
+   "lid": ["Lid", "with an open window"],
+   "radio": ["XIAO + LoRa radio", "sends the readings"],
+   "cell": ["LiPo battery", "for power cuts"],
+   "pack": ["Battery pack", "snaps out to charge"],
+   "lock": ["Turn bar", "catches the pack"],
+   "tilt": ["Tilted mount", "points it 45° down"],
+   "cable": ["USB-C cable", "always plugged in"],
+   "wall": ["Wall", "1 m above the bed's head"]
+  }
+ },
+ "exploded": {
+  "view": [0.55, -1, 0.6],
+  "rows": [
+   "lock",
+   "lid",
+   ["kit", "radio", "boost", "plug"],
+   "pack",
+   "charger",
+   "cell",
+   "cover",
+   "case",
+   "tilt"
+  ],
+  "labels": {
+   "lock": ["Turn bar", "printed"],
+   "lid": ["Lid", "printed"],
+   "kit": ["Radar kit", "Seeed MR60BHA2, 60 GHz", "l"],
+   "radio": ["XIAO nRF52840 + LoRa", "Wio-SX1262, 865 MHz", "r"],
+   "boost": ["5 V board", "MT3608, set to 5.0 V", "l"],
+   "plug": ["USB-C cable", "from a phone charger", "r"],
+   "charger": ["Charger board", "TP4056 with USB-C"],
+   "pack": ["Pack shell", "printed"],
+   "cell": ["LiPo battery", "103450, 1800 mAh"],
+   "cover": ["Pack cover", "printed"],
+   "case": ["Case", "printed"],
+   "tilt": ["Tilted wall mount", "printed"]
+  },
+  "gap": 12
+ }
+}

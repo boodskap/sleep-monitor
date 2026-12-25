@@ -41,6 +41,14 @@ This is how [Seeed describes it](https://wiki.seeedstudio.com/getting_started_wi
 - Lead the cable along the wall and fix it there, away from the pillow.
 - Keep moving things out of the beam, such as a fan or a curtain in the wind. Seeed also warns of large metal parts, mirrors, a second radar nearby, and walls that shake.
 
+## How it fits together
+
+![Cutaway of the sleep monitor on its tilted wall mount, with the radar kit behind the open window of the lid and the battery pack below it](docs/images/cutaway.png)
+
+![Exploded view of the sleep monitor with its main parts named](docs/images/exploded.png)
+
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified. The antenna, wires, contacts and screws are left out.
+
 ## Parts and cost
 
 About **₹6,700** before delivery, if you have a spare phone charger and cable. Prices were on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
