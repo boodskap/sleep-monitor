@@ -1,0 +1,31 @@
+partdown 3
+part "Tilted wall mount" {
+  material "PETG"
+  color "#4f8a96"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "ASA"
+  // Turns the radar down toward the chest of a person in bed. The maker asks for 45 degrees
+  param tilt = 45 deg in 25..50 deg "Tilt"
+  let long = 62 mm
+  let low = 12 mm
+  let wide = 64 mm
+  let post_y = 19.6 mm * cos(tilt)
+  sketch plan on xy { outline = rect(wide, long, center: [0, long / 2], corner: 4 mm) }
+  block = extrude(plan, low + long * tan(tilt) + 1 mm)
+  // Hollow, with a floor that goes on the wall
+  sketch hollow_plan on xy(4 mm) { hollow = rect(wide - 6 mm, long - 6 mm, center: [0, long / 2], corner: 2 mm) }
+  hollow = cut(hollow_plan, depth: 200 mm, from: -200 mm)
+  // Two posts for the screws through the case's floor, tied to the walls by a rib
+  sketch posts_plan on xy(4 mm) { posts = repeat(circle(d: 19 mm), at: [[-5 mm, post_y + 4 mm], [22.5 mm, post_y + 4 mm]]) }
+  sketch rib_plan on xy(4 mm) { rib = rect(wide - 4 mm, 3 mm, center: [0, post_y + 3 mm]) }
+  posts = extrude(posts_plan, low + 26 mm)
+  rib = extrude(rib_plan, low + 26 mm)
+  // The slope that the case lies on
+  sketch slope_plan on yz(-50 mm) { above = polygon([[-10 mm, low - 10 mm * tan(tilt)], [long + 10 mm, low + (long + 10 mm) * tan(tilt)], [long + 10 mm, 160 mm], [-10 mm, 160 mm]]) }
+  slope = cut(slope_plan, depth: 100 mm, from: -100 mm)
+  // Two wall screws high up, where they hold best, and one low down that keeps it from turning
+  wall_screws = hole(block.bottom, at: [[-20 mm, -48 mm], [20 mm, -48 mm], [-20 mm, -8 mm]], d: 4.5 mm)
+  frame seat = place(origin: [0, 0, low], z: [0, 0 - sin(tilt), cos(tilt)], x: [1, 0, 0])
+  pilots = hole(seat, at: [[-5 mm, 19.6 mm], [27 mm, 19.6 mm]], d: 3.3 mm, depth: 11 mm)
+  frame print_bed = place(block.bottom, at: [0, -31 mm])
+}
