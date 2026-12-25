@@ -10,7 +10,7 @@ A small radar box for the wall above an adult's bed. It reports whether somebody
 > - Nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it.
 
 > [!WARNING]
-> **Print files from before 25 December 2026, 23:35 India time, must not be printed or used.** All six parts have changed. In computer tests the first mount, case, lid and bar were too weak to hang over somebody's head, and the first pack had no holes for its cover's screws and a catch that may not have let go. Don't mix old parts with new ones.
+> **Print files from before 25 December 2026, 23:15 India time, must not be printed or used.** All six parts have changed. In computer tests the first mount, case, lid and bar were too weak to hang over somebody's head, and the first pack had no holes for its cover's screws and a catch that may not have let go. Don't mix old parts with new ones.
 
 | Closed, with its wall mount | Battery pack tipped out |
 |---|---|
