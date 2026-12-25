@@ -1,0 +1,44 @@
+{
+ "title": "Pack drops on bar",
+ "format": "5.158",
+ "target": 2,
+ "maxDeflection": "3 mm",
+ "body": "lock",
+ "inputs": [
+  "pack.mass + cover.mass + cell.mass + charger.mass"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1rxfp692166136261;axis=z;parts=1q0u4,1,0 3iv3f,1,0 4jptr,1,0 4w1e5,1,1 5zqtp,1,1 bpv4o,1,0 i603r,1,0 ipcly,1,0 nk2mj,1,0 rvjac,1,0 s5nhg,1,0;4w1e5:contact=-7,7,-7,7 -24.5,5.5,-6.4,5.5 0,5.4,0,0;5zqtp:contact=-7,7,-7,7 -24.5,5.5,-24.5,5.5 0,5.4,0,5.4;5zqtp:material=PETG;pack.mass + cover.mass + cell.mass + charger.mass @ pack.mass:g1:13.36792 cover.mass:g1:6.132348 cell.mass:g1:36 charger.mass:g1:3 @ pack.mass+cover.mass+cell.mass+charger.mass=58.50027;nk2mj:layout=3160,0,-5.9,-27.4,-10.8,14,30,5.4;3iv3f:layout=3000,0,-6,-27.4,-17.5,14,30,5.4;5zqtp:layout=10500,0,-6,6.2,-33.6,14,30,5.4;bpv4o:layout=1700,0,1.6,-27.4,-12.2,14,30,5.4;rvjac:layout=499,0,-34,-31.1,-9,14,30,5.4;making=iyvxux;weighed=1gwllsq,jbqc2c 1g40wpr,1pwshzv xtx18p,qhhciq 1ay9t7n,qhhciq;#=1ci2k48",
+  "touches": "0=1;0:5zqtp=1;1=1;1:5zqtp=1",
+  "strength": "formed=",
+  "answer": "source=d1rxfp692166136261;axis=z;solid=2122543682;strength=1471825964;up=[0,0,1];asked=2709994367;seconds=9",
+  "edges": "13qg5bc=x 0~0 -7~7 middle min:-7 max:7,y -22~-22 -24.5~5.5 near min:-24.5 min0:-1.4,z 0~0 0~0 near min:0 min:0|screw hole [0,0,-1] from [-1.4,-1.4,0] to [1.4,1.4,5.4] 0t7z-lpm3-314-@rzfv"
+ },
+ "partBox": [
+  [-7,-24.5,0],
+  [7,5.5,5.4]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,-0.7071,0.7071],
+ "loadDuration": 0,
+ "temperature": "60 °C",
+ "clamps": [
+  {
+   "name": "Screw",
+   "faces": [
+    "screw hole [0,0,-1] from [-1.4,-1.4,0] to [1.4,1.4,5.4] 0t7z-lpm3-314-@rzfv"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Pack falls on it",
+   "faces": [
+    "bar flat [0,0,-1] from [-7,-24.5,0] to [7,5.5,0] 0t7z-lpm3-89-@lygg"
+   ],
+   "spot": [0,"-22 mm",0],
+   "force": [0,0,"20 N"]
+  }
+ ]
+}

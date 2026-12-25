@@ -1,0 +1,88 @@
+{
+ "title": "Mount for years",
+ "format": "5.158",
+ "target": 2,
+ "maxDeflection": "3 mm",
+ "body": "tilt",
+ "inputs": [
+  "case.mass + lid.mass + kit.mass + pack.mass + cover.mass + cell.mass + charger.mass",
+  "tilt.tilt"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1rxfp692166136261;axis=z;parts=1q0u4,1,1 3iv3f,1,1 4jptr,1,1 4w1e5,1,1 bpv4o,1,1 gp3ep,1,1 i603r,1,1 ipcly,1,1 nk2mj,1,1 rvjac,1,1 s5nhg,1,1;1q0u4:contact=-40,40,-40,40 -16,100,-16,78.3 0,90.5,10.6,90.5;3iv3f:contact=-40,40,-39,39 -16,100,-8.1,21.8 0,90.5,17.9,47.8;4jptr:contact=-40,40,-31.2,5.2 -16,100,22.3,42.8 0,90.5,47,67.5;4w1e5:contact=-40,40,-40,40 -16,100,9.3,65.3 0,90.5,53.7,90.5;bpv4o:contact=-40,40,-17.4,32.6 -16,100,-12.4,18.7 0,90.5,21.1,52.2;gp3ep:contact=-40,40,-1,13 -16,100,-7.3,17.7 0,90.5,47.3,72.3;i603r:contact=-40,40,14.4,36.4 -16,100,19.3,46.7 0,90.5,48.4,75.9;ipcly:contact=-40,40,-32.2,21.8 -16,100,32.5,72.8 0,90.5,64.6,90.5;nk2mj:contact=-40,40,-40,40 -16,100,-16,20.6 0,90.5,19.1,56.1;rvjac:contact=-40,40,-36.6,-19.4 -16,100,-13.7,10.2 0,90.5,24.3,48.2;s5nhg:contact=-40,40,24.9,31.9 -16,100,36.6,63.4 0,90.5,65.7,90.5;case.mass + lid.mass + kit.mass + pack.mass + cover.mass + cell.mass + charger.mass @ case.mass:g1:59.82922 lid.mass:g1:14.25909 kit.mass:g1:32 pack.mass:g1:13.36792 cover.mass:g1:6.132348 cell.mass:g1:36 charger.mass:g1:3 @ case.mass+lid.mass+kit.mass+pack.mass+cover.mass+cell.mass+charger.mass=164.5886;tilt.tilt @ tilt.tilt:deg1:45 @ tilt.tilt=45;1q0u4:layout=9490,0,0.7,29.5,59.4,80,116,90.5;4w1e5:layout=5800,0,0,37.3,81.7,80,116,90.5;nk2mj:layout=3160,0,0.1,2.1,37.6,80,116,90.5;3iv3f:layout=3000,0,0,6.9,32.9,80,116,90.5;ipcly:layout=1890,0,-5.2,52.7,84.8,80,116,90.5;bpv4o:layout=1700,0,7.6,3.1,36.6,80,116,90.5;rvjac:layout=499,0,-28,-1.8,36.3,80,116,90.5;making=iyvxux;weighed=14m6vsg,1pwshzv 1lmu3g2,jbqc2c 1gwllsq,jbqc2c 1g40wpr,1pwshzv kzybsx,qhhciq xtx18p,qhhciq 1ay9t7n,qhhciq;#=o77t60",
+  "strength": "formed=",
+  "answer": "source=d1rxfp692166136261;axis=z;solid=3019088180;strength=3098768603;up=[0,-0.707,0.707];asked=1378708770;seconds=29",
+  "edges": "1emqpb7=x -34~-26 -39~39 median min0:-32.25 max:39,y 87.5~95.5 80.65~99 median min0:89.25 max:99|wall_screws hole [0,0,-1] from [-32.25,89.25,0] to [-27.75,93.75,8] 0t7z-bkrc-314-qhmx-g8vi-@0jqb;cr3ahb=x 26~34 -39~39 median min0:27.75 max:39,y 87.5~95.5 80.65~99 median min0:89.25 max:99|wall_screws hole [0,0,-1] from [27.75,89.25,0] to [32.25,93.75,8] 0t7z-seke-314-8brk-mbdv-@ep7g;1xw7g3m=x -34~-26 -39~39 median min0:-32.25 max:39,y -12~-4 -15~1.35 median min0:-10.25 max:1.35|wall_screws hole [0,0,-1] from [-32.25,-10.25,0] to [-27.75,-5.75,8] 0t7z-lbb2-314-mbdv-8brk-@gi29;1q8hcpq=x 26~34 -39~39 median min0:27.75 max:39,y -12~-4 -15~1.35 median min0:-10.25 max:1.35|wall_screws hole [0,0,-1] from [27.75,-10.25,0] to [32.25,-5.75,8] 0t7z-em1k-314-g8vi-qhmx-@8xi2;1punc72=x 0~0 -37.55~30.05 near max:30.05 min:-37.55,y 47.4~47.4 12.69~80.01 middle max0:78.49 min:12.69,z 59.4~59.4 14.09~84.94 near max:84.94 min:14.09|slope flat [0,-0.71,0.71] from [-40,0,12] to [40,78.49,90.49] 0t7z-lpm3-141-@stdf"
+ },
+ "partBox": [
+  [-40,-16,0],
+  [40,100,90.49]
+ ],
+ "partUp": [0,-0.707,0.707],
+ "down": [0,-1,0],
+ "loadDuration": "315576000 s",
+ "temperature": "40 °C",
+ "clamps": [
+  {
+   "name": "Top screw 1",
+   "faces": [
+    "plate flat [0,0,1] from [-39,80.65,8] to [39,99,8] 0t7z-o4ff-64-qtdi-@69vo"
+   ],
+   "between": {
+    "x": ["-34 mm","-26 mm"],
+    "y": ["87.5 mm","95.5 mm"]
+   }
+  },
+  {
+   "name": "Top screw 2",
+   "faces": [
+    "plate flat [0,0,1] from [-39,80.65,8] to [39,99,8] 0t7z-o4ff-64-qtdi-@69vo"
+   ],
+   "between": {
+    "x": ["26 mm","34 mm"],
+    "y": ["87.5 mm","95.5 mm"]
+   }
+  },
+  {
+   "name": "Low screw 1",
+   "faces": [
+    "plate flat [0,0,1] from [-39,-15,8] to [39,1.35,8] 0t7z-m3x4-89-bbee-@69vo"
+   ],
+   "between": {
+    "x": ["-34 mm","-26 mm"],
+    "y": ["-12 mm","-4 mm"]
+   }
+  },
+  {
+   "name": "Low screw 2",
+   "faces": [
+    "plate flat [0,0,1] from [-39,-15,8] to [39,1.35,8] 0t7z-m3x4-89-bbee-@69vo"
+   ],
+   "between": {
+    "x": ["26 mm","34 mm"],
+    "y": ["-12 mm","-4 mm"]
+   }
+  },
+  {
+   "name": "Wall behind",
+   "faces": [
+    "plate flat [0,0,-1] from [-40,-16,0] to [40,100,0] 0t7z-lpm3-99-@cva5"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Weight",
+   "faces": [
+    "pilots hole [0,0.71,-0.71] from [-6.65,12.69,14.09] to [-3.35,25.63,27.03] 0t7z-m3x4-93-a1h6-@6dmy",
+    "pilots hole [0,0.71,-0.71] from [25.35,12.69,14.09] to [28.65,25.63,27.03] 0t7z-s0yb-93-6qwn-@99ep",
+    "far_pilot hole [0,0.71,-0.71] from [26.75,70.6,75.53] to [30.05,80.01,84.94] 0t7z-lpm3-117-@jq6z",
+    "small_pilot hole [0,0.71,-0.71] from [-37.55,66.29,68.39] to [-35.05,77.96,80.06] 0t7z-lpm3-81-@l691"
+   ],
+   "through": [0,"47.4 mm","59.4 mm"],
+   "force": [0,"-5 N",0]
+  }
+ ]
+}

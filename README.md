@@ -9,11 +9,14 @@ A small radar box for the wall above an adult's bed. It reports whether somebody
 > - **Don't draw conclusions about your health from it.** Nobody has compared its numbers with a medical instrument. If your sleep, breathing or heartbeat worries you, see a doctor, whatever it shows.
 > - Nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it.
 
+> [!WARNING]
+> **Print files from before 25 December 2026, 23:00 India time, must not be printed or used.** All six parts have changed. In computer tests the first mount, case, lid and bar were too weak to hang over somebody's head, and the first pack shell had no holes for its cover's screws. Don't mix old parts with new ones.
+
 | Closed, with its wall mount | Battery pack tipped out |
 |---|---|
 | ![The closed unit: the radar's window at the top, the battery pack below it with a bar across](docs/images/closed.png) | ![The bar turned aside and the battery pack tipped out of the case](docs/images/pack_out.png) |
 
-The case is 83 × 111 × 26 mm. The mount behind it turns it 45° downward. The charger's cable, which leaves the upper end, is not drawn.
+The case is 84 × 113 × 33 mm with its bar. The mount behind it turns it 45° downward. It covers 80 × 116 mm of the wall, and the whole unit stands out about 11 cm. The charger's cable, which leaves the upper end, is not drawn.
 
 ## What it does
 
@@ -36,9 +39,9 @@ The case is 83 × 111 × 26 mm. The mount behind it turns it 45° downward. The 
 
 This is how [Seeed describes it](https://wiki.seeedstudio.com/getting_started_with_mr60bha2_mmwave_kit/) for its radar: 1 m above the head of the bed, tilted 45° down toward the middle of the bed, with no more than 1.5 m to the chest. The least distance in its [data sheet](https://files.seeedstudio.com/wiki/mmwave-for-xiao/mr60/datasheet/MR60BHA2_Breathing_and_Heartbeat_Module.pdf) is 0.4 m. It claims 90 % accuracy for both rates, which we have not tested.
 
-- **Use screws and wall plugs, never tape.** It hangs over somebody's head.
+- **Use all four wall screws, with plugs that suit your wall, and never tape.** It hangs over somebody's head. Don't screw it to crumbling plaster.
 - Turn the bar over the battery pack every time. If the pack's latch lets go, the bar should still catch it.
-- Lead the cable along the wall and fix it there, away from the pillow.
+- Tie the cable to the slots at the top of the mount, and lead it along the wall from there, away from the pillow. If somebody catches it, the mount then takes the pull and not the case.
 - Keep moving things out of the beam, such as a fan or a curtain in the wind. Seeed also warns of large metal parts, mirrors, a second radar nearby, and walls that shake.
 
 ## How it fits together
@@ -51,7 +54,7 @@ The pictures are drawn from the 3D model. Small details on the bought boards are
 
 ## Parts and cost
 
-About **₹6,700** before delivery, if you have a spare phone charger and cable. Prices were on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
+About **₹6,900** before delivery, if you have a spare phone charger and cable. Prices were on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
 
 | Part | About ₹ |
 |---|---|
@@ -64,12 +67,21 @@ About **₹6,700** before delivery, if you have a spare phone charger and cable.
 | 2 Schottky diodes 1N5819 ([Robocraze](https://robocraze.com/products/1n5819-diode-pack-of-5), pack of 5) | 9 |
 | Resettable fuse, 750 mA hold current | 10 (est.) |
 | 2 resistors 1 kΩ, and a 470 µF 10 V capacitor | 20 (est.) |
-| Screws: M2.5 × 8 mm, 4 pan head and 4 countersunk; 2 self-tapping 4 × 12 mm; 3 wall screws with plugs | 50 (est.) |
-| About 140 g of PETG filament | 165 (est.) |
-| Wire, heat-shrink tube, foam, mounting tape, small cable tie, epoxy | 100 (est.) |
+| Screws, listed below | 70 (est.) |
+| About 260 g of PETG filament | 310 (est.) |
+| Wire, heat-shrink tube, foam, mounting tape, 2 small cable ties, epoxy | 100 (est.) |
 | USB phone charger with a BIS mark, 5 V and 2 A, and a USB-C cable with a straight plug | have one, or 250 (est.) |
 
-The radar kit is two thirds of the cost, and shops differ a lot. [Probots](https://probots.co.in/seeed-studio-mr60bha2-60ghz-mmwave-breathing-heartbeat-sensor-kit-with-xiao-esp32c6.html) listed a kit under the same name for ₹1,299. Ask them what is in the box: at that price the whole monitor would cost about ₹3,700.
+| Screws | For |
+|---|---|
+| 3 × M2.5 × 8 mm, pan head | Pack cover |
+| 4 × M2.5 × 8 mm, countersunk | Lid |
+| 1 × M2.5 × 12 mm, pan head | Turn bar |
+| 3 × self-tapping 4 × 16 mm, head under 5 mm high | Case to mount: two behind the pack, one under the cable slot |
+| 1 × self-tapping 3 × 20 mm, head at most 6 mm wide | Case to mount, beside the radar kit |
+| 4 × wall screw, 4 mm thick, with plugs for your wall | Mount to the wall |
+
+The radar kit is more than half of the cost, and shops differ a lot. [Probots](https://probots.co.in/seeed-studio-mr60bha2-60ghz-mmwave-breathing-heartbeat-sensor-kit-with-xiao-esp32c6.html) listed a kit under the same name for ₹1,299. Ask them what is in the box: at that price the whole monitor would cost about ₹3,900.
 
 Buy the **MR60BHA2**. The MR60FDA2 looks alike, but it looks for falls and does not give these rates.
 
@@ -78,16 +90,36 @@ Buy the **MR60BHA2**. The MR60FDA2 looks alike, but it looks for falls and does 
 > [!TIP]
 > **Measure the radar kit before you print.** Seeed's data sheet gives only the bare radar inside (25 × 31.5 mm), not the kit. We took 54 × 35 × 22 mm from a review, with the radar behind the large front face. If yours differs, change `kit_l`, `kit_w` and `kit_h` in [`case.part.txt`](hardware/source/case.part.txt). It holds kits up to that size. For the contacts and the charger board, change `contact_l` and `contact_w` there and `board_l` in [`pack.part.txt`](hardware/source/pack.part.txt). The pack is made for a cell of 50 × 34 × 10 mm. Do not press in a larger one.
 
-Use PETG with 4 walls and 0.2 mm layers. Nothing needs supports, and the files already lie the right way up. Do not use PLA: the electronics are always warm.
+Use PETG with 0.2 mm layers. Nothing needs supports, and the files already lie the right way up, which matters for their strength. Do not use PLA: the electronics are always warm.
 
-| File in [`hardware/stl`](hardware/stl) | Copies |
-|---|---|
-| `case.stl`, `lid.stl`, `tilted_mount.stl`, `pack_lock.stl` | 1 each |
-| `pack_shell.stl`, `pack_cover.stl` | 1 each |
+| One each, from [`hardware/stl`](hardware/stl) | Walls | Infill |
+|---|---|---|
+| `case.stl` | 6 | 60 % |
+| `tilted_mount.stl` | 6 | 20 % |
+| `lid.stl`, `pack_shell.stl` | 4 | 30 % |
+| `pack_lock.stl` (the turn bar), `pack_cover.stl` | 4 | 60 % |
 
-[`sleep_monitor_plate.3mf`](hardware/sleep_monitor_plate.3mf) holds them all together, and [`sleep_monitor.step`](hardware/sleep_monitor.step) is for changing them in a CAD program. The pack is the same as in our other indoor sensors. `tilt` in [`tilt.part.txt`](hardware/source/tilt.part.txt) changes the angle of the mount.
+[`sleep_monitor_plate.3mf`](hardware/sleep_monitor_plate.3mf) holds them all together with these settings. Check that your slicer took them over. The STL files carry no settings, so enter them yourself: with fewer walls the parts are weaker. The mount alone takes about 160 g.
+
+[`sleep_monitor.step`](hardware/sleep_monitor.step) is for changing the parts in a CAD program. `tilt` in [`tilt.part.txt`](hardware/source/tilt.part.txt) changes the angle of the mount. The strength below was worked out for 45° only.
 
 The lid has an open window over the radar kit, so that no plastic of ours is in the beam.
+
+### How strong it should be
+
+These are **computer estimates, not tests of a real print**. They are for PETG at 60 °C and a short pull. A factor of 2 means that the part should break at twice the load, and we aimed for at least that.
+
+| Load | Factor |
+|---|---|
+| 20 N (about 2 kg) from the battery pack on the turn bar | 2.6 |
+| 20 N on the lid, where the bar is screwed on | 2.3 |
+| 20 N on the case, at the pack's latch | 2.1 |
+| 50 N (about 5 kg) on the upper end of the case: outward, downward | 3.2, 2.5 |
+| 50 N on the mount: downward, away from the wall, sideways | 3.8, 5.1, 2.9 |
+| 50 N on the charger's cable, tied to the mount | 4.8 |
+| 5 N, more than the unit weighs, on the mount for ten years at 40 °C | 12.5 |
+
+A poor print, whose layers hold badly together, could break at **less than half of these loads**. The screws, the plugs, your wall and a drop were not simulated. Throw away a part with gaps or cracks, and do the pull test in step 13 below.
 
 ## Wiring
 
@@ -145,9 +177,12 @@ As sold, it runs a home automation program with Wi-Fi. This step replaces that w
 5. Open the radar kit and solder its three wires. Close it again, with the wires led out at a side that is free. You may have to file a small notch.
 6. Lay the kit between the low fences on a little thin foam, front up. Which way round does not matter for the fit.
 7. Tape down the step-up board and the radio, with its USB socket toward the cable slot. Lay the LoRa antenna flat along the wall beside the radio, away from the battery and not in front of the radar.
-8. Plug the cable into the XIAO nRF52840, lay it into the slot, and put a cable tie round it just inside the wall, so that it cannot be pulled out. Screw the lid on, and then the bar, just tight enough to turn it by hand.
-9. Screw the mount to the wall with three screws, its deep end up. Fasten the case to it with the two 4 × 12 mm screws through the floor behind the pack. Their heads must be under 5 mm high.
-10. Put the pack's two tabs into the slots, press the other end down until it clicks, and turn the bar over it.
+8. **Screw the empty mount to the wall** with four screws, two above and two below, with its deep end up. The case covers the lower two later.
+9. Fasten the case to the mount while the lid is still off: two 4 × 16 mm screws through the floor where the pack goes, one under the cable slot, and the 3 × 20 mm screw beside the radar kit. Take the kit out for a moment if it is in the way. Tighten them by hand only, because they cut their own thread.
+10. Plug the cable into the XIAO nRF52840, lay it into the slot, and put a cable tie round it just inside the wall, so that it cannot be pulled out.
+11. Tie the cable to the two slots at the top of the mount as well, and leave a little slack between there and the case.
+12. Screw the lid on, and then the bar with the 12 mm screw, just tight enough to turn it by hand. Put the pack's two tabs into the slots, press the other end down until it clicks, and turn the bar over it.
+13. **Before anybody sleeps under it, pull.** With nobody below, pull the case downward and outward, and then the pack and the cable, each about as hard as you would lift a 1-litre bottle of water. Nothing may crack, bend or come loose. Look at it again after a week, and then every few months.
 
 ## Check it
 
@@ -224,7 +259,7 @@ The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. The
 
 It is meant as a starting point that a company can take further.
 
-- **Test first:** breathing and pulse against a reference instrument, with many adults of different build, in different positions, with blankets, a ceiling fan and a second person in the bed. Then how often `in_bed` is wrong, the backup time, the warmth inside the case, the radio's range, and the mount's hold.
+- **Test first:** breathing and pulse against a reference instrument, with many adults of different build, in different positions, with blankets, a ceiling fan and a second person in the bed. Then how often `in_bed` is wrong, the backup time, the warmth inside the case, the radio's range, and how much the printed parts, the screws and the wall really hold.
 - **Decide what it is.** Sold to give health information, it is likely to count as a medical device. In India, ask CDSCO how the Medical Devices Rules, 2017 class it, before you design further. That brings a quality system (ISO 13485), risk management (ISO 14971), electrical safety (IEC 60601-1) and software rules (IEC 62304), and tests with people need ethics approval. Even as a wellness product, its claims must stay within what was measured.
 - **Change the hardware:** the bare radar module with its own clean 3.3 V supply on one circuit board, in place of a kit that contains a second computer. A charger made for standby use, a switch that turns the radar off, and a flame-retardant plastic such as UL 94 V-0.
 - **Protect the data:** encryption on the home link, consent, and a way to delete readings. In India, look at the Digital Personal Data Protection Act, 2023.
@@ -232,7 +267,7 @@ It is meant as a starting point that a company can take further.
 
 ## What was checked
 
-The main program compiles and links for the XIAO nRF52840. Its logic was tested on a computer against a pretend radar, with noise on the line, silence and power cuts. In the 3D model, no parts were found to collide, closed or while the pack tips out, except that the pack shell touches its charger board slightly. The small program for the kit's own board was not compiled. The radar's messages were taken from [Seeed's library](https://github.com/Love4yzp/Seeed-mmWave-library), not from a real kit.
+The main program compiles and links for the XIAO nRF52840. Its logic was tested on a computer against a pretend radar, with noise on the line, silence and power cuts. In the 3D model, no parts collide, closed or in the positions that we looked at while the pack tips out. The strength of the parts was simulated on a computer, not tested. The screw heads, wires and connectors are not in the model. The small program for the kit's own board was not compiled. The radar's messages were taken from [Seeed's library](https://github.com/Love4yzp/Seeed-mmWave-library), not from a real kit.
 
 ## In this repository
 
@@ -241,7 +276,7 @@ The main program compiles and links for the XIAO nRF52840. Its logic was tested 
 | [`firmware/sleep_monitor`](firmware/sleep_monitor) | The program. `sleep_monitor.ino`, `sleep_watch.h` and `radar_reader.h` are about the radar. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`firmware/kit_board_quiet`](firmware/kit_board_quiet) | The small program for the board inside the radar kit |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source` |
+| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source`, with its strength tests |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 

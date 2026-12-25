@@ -2,8 +2,8 @@ partdown 3
 part "Case" {
   material "PETG"
   color "#ece9e1"
-  made by print(walls: 4, infill: 25)
-  or made by print(walls: 4, infill: 25), material "ASA"
+  made by print(walls: 6, infill: 60)
+  or made by print(walls: 6, infill: 60), material "ASA"
 
   param room = 66 mm in 66..80 mm "Width of the electronics bay"
   // rough: contact sizes come from a seller's page. Measure yours and set them here and in the pack's cover.
@@ -11,16 +11,23 @@ part "Case" {
   param contact_w = 4.6 mm in 3..8 mm "Contact block width"
   // The pack lies in x -39..39, y 0.4..38.8, z 8..23.6. Everything here is drawn around it.
   let wall = 2 mm
+  // Thicker under and at the end of the electronics bay
+  // why: that end stands farthest out over the bed. A 2 mm floor and wall tore apart there in the simulation
+  let floor = 3 mm
+  let end_wall = 3.5 mm
   let height = 23.6 mm
   // The electronics bay stands a little higher than the pack, because the radar kit is thicker
-  let lid_z = 24.4 mm
+  let lid_z = 25.4 mm
   let half_x = 41.4 mm
-  let far_y = 41.2 mm + room + wall
+  let far_y = 41.2 mm + room + end_wall
   let mid_y = (far_y - wall) / 2
 
   sketch plan on xy { outline = rect(2 * half_x, far_y + wall, center: [0, mid_y], corner: 5 mm) }
   body = extrude(plan, lid_z)
   foot_edge = chamfer(edges(body.bottom, body.sides), 0.6 mm)
+  // Thicker end wall where the pack's latch holds on
+  sketch end_pad_plan on xy { pad = rect(3 mm, 25 mm, center: [half_x - 0.1 mm, 15.6 mm]) }
+  end_pad = extrude(end_pad_plan, 16.1 mm)
   // Step down to the pack's face
   sketch step_plan on xy(lid_z) { step = rect(100 mm, 50 mm, center: [0, 15.4 mm]) }
   step = cut(step_plan, depth: lid_z - height)
@@ -28,14 +35,14 @@ part "Case" {
   sketch pack_plan on xy(height) { bay = rect(78.8 mm, 39.2 mm, center: [0, 19.6 mm], corner: 3 mm) }
   pack_bay = cut(pack_plan, depth: height - wall)
   sketch room_plan on xy(lid_z) { bay = rect(78.8 mm, room, center: [0, 41.2 mm + room / 2], corner: 3 mm) }
-  electronics_bay = cut(room_plan, depth: lid_z - wall)
+  electronics_bay = cut(room_plan, depth: lid_z - floor)
 
   // Hinge end: a low wall with two slots that the pack's tabs go into
   sketch low_end_plan on yz(-35.4 mm) { gap = rect(44.2 mm, 20 mm, center: [17.1 mm, 24 mm]) }
   low_end = cut(low_end_plan, depth: 10 mm)
   sketch slots_plan on yz(-39 mm) {
-    a = rect(9 mm, 3.2 mm, center: [10 mm, 10.4 mm])
-    b = rect(9 mm, 3.2 mm, center: [29 mm, 10.4 mm])
+    a = rect(9 mm, 3.2 mm, center: [10 mm, 10.4 mm], corner: 0.8 mm)
+    b = rect(9 mm, 3.2 mm, center: [29 mm, 10.4 mm], corner: 0.8 mm)
   }
   hinge_slots = cut(slots_plan, depth: 10 mm)
   // Bevel on that wall that lets the pack tip up
@@ -44,8 +51,8 @@ part "Case" {
 
   // Latch end: a notch for the thumb, and a slot for the catch
   sketch latch_plan on yz(50 mm) {
-    thumb = rect(16 mm, 20 mm, center: [15.5 mm, 26 mm])
-    catch = rect(12.5 mm, 3.8 mm, center: [15 mm, 10.9 mm])
+    thumb = rect(15 mm, 20 mm, center: [15.6 mm, 26.1 mm])
+    catch = rect(12.2 mm, 3.7 mm, center: [14.9 mm, 10.85 mm], corner: 0.8 mm)
   }
   latch_openings = cut(latch_plan, depth: 11 mm)
   sketch lead_in_plan on xz(-7.5 mm) { bevel = polygon([[39 mm, 14.8 mm], [39.4 mm, 14.8 mm], [40.7 mm, 16.1 mm], [39 mm, 16.1 mm]]) }
@@ -69,14 +76,24 @@ part "Case" {
   sketch wire_plan on xz(-16 mm) { way = rect(5 mm, 3 mm, center: [-28 mm, 3.5 mm]) }
   wire_way = cut(wire_plan, depth: 25.4 mm)
 
-  // Two wall screws, hidden behind the pack
-  wall_screws = hole(pack_bay.floor, at: [[-5 mm, 19.6 mm], [27 mm, 19.6 mm]], d: 4.5 mm)
+  // Four screws into the tilted mount: two behind the pack, and two at the far end beside the radar kit
+  // why: the far end hangs out over the bed. With the two low screws alone, a pull there would crack the thin floor
+  mount_screws = hole(pack_bay.floor, at: [[-5 mm, 19.6 mm], [27 mm, 19.6 mm]], d: 4.5 mm)
+  sketch far_pad_plan on electronics_bay.floor { pad = rect(16.8 mm, 10.8 mm, center: [31 mm, 35.8 mm + room], corner: 1 mm) }
+  far_pad = extrude(far_pad_plan, 4 mm)
+  far_screw = hole(far_pad.top, at: [[28.4 mm, 35.5 mm + room]], d: 4.5 mm)
+  sketch small_pad_plan on electronics_bay.floor { pad = rect(6.4 mm, 11 mm, center: [-36.2 mm, 29.2 mm + room]) }
+  small_pad = extrude(small_pad_plan, 3 mm)
+  small_screw = hole(small_pad.top, at: [[-36.3 mm, 29 mm + room]], d: 3.4 mm)
 
   // Posts for the lid's screws
   let posts = [[-36.2 mm, 44.4 mm], [36.2 mm, 44.4 mm], [-36.2 mm, 38 mm + room], [36.2 mm, 38 mm + room]]
   sketch posts_plan on electronics_bay.floor { posts = repeat(rect(6.6 mm, 6.6 mm), at: posts) }
-  lid_posts = extrude(posts_plan, lid_z - wall)
-  lid_pilots = hole(lid_posts.top, at: posts, d: 2.1 mm, depth: 9 mm)
+  lid_posts = extrude(posts_plan, lid_z - floor)
+  // The two posts beside the pack are 3 mm lower, because the lid is thicker there
+  sketch low_posts_plan on xy(lid_z) { low = repeat(rect(8 mm, 7.2 mm), at: [[-35.4 mm, 44.8 mm], [35.4 mm, 44.8 mm]]) }
+  low_posts = cut(low_posts_plan, depth: 3 mm)
+  lid_pilots = hole(lid_posts.top, at: posts, d: 2.1 mm, depth: 11 mm)
 
   // Fences that keep the radar kit in its place. It lies on thin foam, face up, under the lid's window.
   // rough: the kit's size comes from a review. Measure yours and set it here
@@ -86,7 +103,7 @@ part "Case" {
   param kit_x = -5.2 mm "Radar kit center, across"
   let kit_y = 40.2 mm + room - kit_w / 2
   sketch fence_plan on electronics_bay.floor {
-    left = rect(1.6 mm, kit_w - 14 mm, center: [kit_x - kit_l / 2 - 1.2 mm, kit_y])
+    left = rect(1.6 mm, 11 mm, center: [kit_x - kit_l / 2 - 1.2 mm, kit_y - 5 mm])
     right = rect(1.6 mm, kit_w - 14 mm, center: [kit_x + kit_l / 2 + 1.2 mm, kit_y])
     low = rect(24 mm, 1.6 mm, center: [kit_x - 6 mm, kit_y - kit_w / 2 - 1.2 mm])
   }
@@ -103,7 +120,7 @@ part "Case" {
   sketch cable_plan on xz(-(41.2 mm + room - 1 mm)) { slot = rect(cable_d, cable_d + 4 mm, center: [28.4 mm, lid_z - cable_d + (cable_d + 4 mm) / 2], corner: 1 mm) }
   cable_slot = cut(cable_plan, depth: 10 mm)
 
-  frame kit_seat = place(origin: [kit_x, kit_y, wall + 0.2 mm], z: [0, 0, 1])
+  frame kit_seat = place(origin: [kit_x, kit_y, floor + 0.2 mm], z: [0, 0, 1])
   frame back = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame print_bed = place(body.bottom, at: [0, 0])

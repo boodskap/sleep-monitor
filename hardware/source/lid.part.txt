@@ -6,21 +6,29 @@ part "Lid" {
   made by print(walls: 4, infill: 30)
   or made by print(walls: 4, infill: 30), material "ASA"
   let room = case.room
-  let width = room + 2.6 mm
+  let width = room + 4.1 mm
   let under = case.lid_z
   // Flat cover over the electronics bay. It prints face down
   sketch plan on xy(under) { outline = rect(82.8 mm, width, center: [0, 40.6 mm + width / 2]) }
   plate = extrude(plan, 2 mm)
   far_corners = fillet(edges(plate.back, plate.left + plate.right), 5 mm)
   soft = chamfer(edges(plate.top, plate.sides + far_corners), 0.6 mm)
+  // Thicker beside the pack, where the bar pulls on it. It ends before the radar kit
+  sketch thick_plan on xy(under) { thick = rect(78 mm, 29 mm, center: [0, 56.1 mm]) }
+  thick = extrude(thick_plan, 3 mm, down: true)
   // Window that leaves the radar's own cover free. Its rim holds the kit down
   param rim = 2.5 mm in 1.5..5 mm "How far the rim reaches over the radar kit"
   sketch window_plan on plate.top { window = rect(case.kit_l - 2 * rim, case.kit_w - 2 * rim, center: [case.kit_x, case.kit_y], corner: 3 mm) }
   window = cut(window_plan)
   window_edge = chamfer(edges(plate.top, window.walls), 1.2 mm)
   // Boss for the screw that the pack's lock turns on
-  sketch boss_plan on xy(under) { boss = circle(d: 8 mm, center: [6 mm, 47 mm]) }
-  boss = extrude(boss_plan, 6 mm, down: true)
+  sketch boss_plan on xy(under) { boss = circle(d: 11 mm, center: [6 mm, 47 mm]) }
+  boss = extrude(boss_plan, 7 mm, down: true)
+  // Ribs that take the pull of the bar, if the pack ever drops onto it
+  sketch across_plan on xz(-48.2 mm) { across = polygon([[-32.4 mm, under + 1 mm], [-32.4 mm, under], [-20 mm, under - 6 mm], [20 mm, under - 6 mm], [32.4 mm, under], [32.4 mm, under + 1 mm]]) }
+  rib_across = extrude(across_plan, 4.4 mm)
+  sketch along_plan on yz(3.8 mm) { along = polygon([[46 mm, under + 1 mm], [46 mm, under - 6 mm], [62 mm, under - 6 mm], [70.4 mm, under - 3 mm], [70.4 mm, under + 1 mm]]) }
+  rib_along = extrude(along_plan, 4.4 mm)
   lock_pilot = hole(plate.top, at: [[6 mm, 47 mm]], d: 2.1 mm, depth: 6.8 mm)
   screws = hole(plate.top, at: [[-36.2 mm, 44.4 mm], [36.2 mm, 44.4 mm], [-36.2 mm, 38 mm + room], [36.2 mm, 38 mm + room]], d: 2.8 mm, countersink_d: 5 mm)
   frame lock_seat = place(origin: [6 mm, 47 mm, under + 2 mm], z: [0, 0, 1])

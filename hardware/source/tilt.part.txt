@@ -2,30 +2,43 @@ partdown 3
 part "Tilted wall mount" {
   material "PETG"
   color "#4f8a96"
-  made by print(walls: 4, infill: 30)
-  or made by print(walls: 4, infill: 30), material "ASA"
+  made by print(walls: 6, infill: 20)
+  or made by print(walls: 6, infill: 20), material "ASA"
   // Turns the radar down toward the chest of a person in bed. The maker asks for 45 degrees
   param tilt = 45 deg in 25..50 deg "Tilt"
-  let long = 62 mm
+  param plate_t = 8 mm in 5..10 mm "Thickness of the wall plate"
+  let long = 82 mm
   let low = 12 mm
-  let wide = 64 mm
-  let post_y = 19.6 mm * cos(tilt)
-  sketch plan on xy { outline = rect(wide, long, center: [0, long / 2], corner: 4 mm) }
-  block = extrude(plan, low + long * tan(tilt) + 1 mm)
-  // Hollow, with a floor that goes on the wall
-  sketch hollow_plan on xy(4 mm) { hollow = rect(wide - 6 mm, long - 6 mm, center: [0, long / 2], corner: 2 mm) }
-  hollow = cut(hollow_plan, depth: 200 mm, from: -200 mm)
-  // Two posts for the screws through the case's floor, tied to the walls by a rib
-  sketch posts_plan on xy(4 mm) { posts = repeat(circle(d: 19 mm), at: [[-5 mm, post_y + 4 mm], [22.5 mm, post_y + 4 mm]]) }
-  sketch rib_plan on xy(4 mm) { rib = rect(wide - 4 mm, 3 mm, center: [0, post_y + 3 mm]) }
-  posts = extrude(posts_plan, low + 26 mm)
-  rib = extrude(rib_plan, low + 26 mm)
+  let wide = 80 mm
+  // The slope ends where the case ends
+  let end_y = 111 mm * cos(tilt)
+  let foot = (low - plate_t) / tan(tilt)
+  // Plate on the wall, with ears above and below the block for the wall screws
+  // why: the case stands far out from the wall. Screws far apart, and a block that isn't hollow, take its pull
+  sketch plate_plan on xy { plate = rect(wide, long + 34 mm, center: [0, long / 2 + 1 mm], corner: 5 mm) }
+  plate = extrude(plate_plan, plate_t)
+  plate_edge = chamfer(edges(plate.top, plate.sides), 1 mm)
+  sketch block_plan on xy { block = rect(wide, long, center: [0, long / 2], corner: 4 mm) }
+  block = extrude(block_plan, low + long * tan(tilt) + 1 mm)
   // The slope that the case lies on
-  sketch slope_plan on yz(-50 mm) { above = polygon([[-10 mm, low - 10 mm * tan(tilt)], [long + 10 mm, low + (long + 10 mm) * tan(tilt)], [long + 10 mm, 160 mm], [-10 mm, 160 mm]]) }
+  sketch slope_plan on yz(-50 mm) { above = polygon([[0 mm - foot, plate_t], [end_y, low + end_y * tan(tilt)], [long + 10 mm, low + end_y * tan(tilt)], [long + 10 mm, 160 mm], [0 mm - foot, 160 mm]]) }
   slope = cut(slope_plan, depth: 100 mm, from: -100 mm)
-  // Two wall screws high up, where they hold best, and one low down that keeps it from turning
-  wall_screws = hole(block.bottom, at: [[-20 mm, -48 mm], [20 mm, -48 mm], [-20 mm, -8 mm]], d: 4.5 mm)
+  // Two wall screws above the block and two below it
+  wall_screws = hole(plate.top, at: [[-30 mm, long + 9.5 mm], [30 mm, long + 9.5 mm], [-30 mm, -8 mm], [30 mm, -8 mm]], d: 4.5 mm)
+  // Slope between the block and the plate
+  // why: pulled sideways, a square corner there was the weakest place
+  sketch gusset_plan on yz(4 mm - wide / 2) { gusset = polygon([[long - 1 mm, plate_t - 1 mm], [long + 5 mm, plate_t - 1 mm], [long + 5 mm, plate_t], [long, plate_t + 9 mm], [long - 1 mm, plate_t + 9 mm]]) }
+  gusset = extrude(gusset_plan, wide - 8 mm)
+  // Slots that tie the charger's cable to the wall plate
+  // why: a snagged cable then pulls close to the wall, and not on the case
+  sketch tie_plan on plate.top { slots = repeat(rect(1.8 mm, 4.5 mm), at: [[3.5 mm, long + 9.5 mm], [10.5 mm, long + 9.5 mm]]) }
+  tie_slots = cut(tie_plan)
+  sketch groove_plan on xy(1.6 mm) { groove = rect(8.8 mm, 4.5 mm, center: [7 mm, long + 9.5 mm]) }
+  tie_groove = cut(groove_plan, depth: 1.6 mm)
   frame seat = place(origin: [0, 0, low], z: [0, 0 - sin(tilt), cos(tilt)], x: [1, 0, 0])
-  pilots = hole(seat, at: [[-5 mm, 19.6 mm], [27 mm, 19.6 mm]], d: 3.3 mm, depth: 11 mm)
-  frame print_bed = place(block.bottom, at: [0, -31 mm])
+  pilots = hole(seat, at: [[-5 mm, 19.6 mm], [27 mm, 19.6 mm]], d: 3.3 mm, depth: 15 mm)
+  // Shorter, so that it does not break out at the top
+  far_pilot = hole(seat, at: [[28.4 mm, 101.5 mm]], d: 3.3 mm, depth: 10 mm)
+  small_pilot = hole(seat, at: [[-36.3 mm, 95 mm]], d: 2.5 mm, depth: 14 mm)
+  frame print_bed = place(plate.bottom, at: [0, 41 mm])
 }

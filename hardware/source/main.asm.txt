@@ -18,7 +18,7 @@ assembly "Sleep monitor" {
   // The mount goes on the wall above the head of the bed
   joint tilt_on = fixed(case.back, tilt.seat)
   joint lid_on = fixed(case.home, lid.home, same_way: true)
-  frame lock_at = place(origin: [6 mm, 47 mm, 26.4 mm], z: [0, 0, 1], x: [cos(turn), sin(turn), 0])
+  frame lock_at = place(origin: [6 mm, 47 mm, 27.4 mm], z: [0, 0, 1], x: [cos(turn), sin(turn), 0])
   joint lock_on = fixed(lock_at, lock.seat, same_way: true)
   // The pack tips about its lower edge at the hinge end
   frame hinge_case = place(origin: [-39 mm + slide * cos(lift), 0, 8 mm + slide * sin(lift)], z: [sin(0 deg - lift), 0, cos(lift)], x: [cos(lift), 0, sin(lift)])
@@ -29,11 +29,11 @@ assembly "Sleep monitor" {
   // The radar kit lies face up under the lid's window
   joint kit_in = fixed(case.kit_seat, kit.foot)
   // The two radio boards lie on their side, with the USB socket toward the cable
-  frame radio_at = place(origin: [25.4 mm, 58.8 mm, 2.2 mm], z: [0, 0, 1], x: [0, -1, 0])
+  frame radio_at = place(origin: [25.4 mm, 58.8 mm, 3.2 mm], z: [0, 0, 1], x: [0, -1, 0])
   joint radio_in = fixed(radio_at, radio.foot)
   // The charger's cable comes in at the top wall and plugs into the radio board
-  frame plug_at = place(origin: [28.4 mm, 69.8 mm, 11.1 mm], z: [0, 0, 1], x: [0, -1, 0])
+  frame plug_at = place(origin: [28.4 mm, 69.8 mm, 12.1 mm], z: [0, 0, 1], x: [0, -1, 0])
   joint plug_in = fixed(plug_at, plug.foot, same_way: true)
-  frame boost_at = place(origin: [-13 mm, 55 mm, 2.2 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame boost_at = place(origin: [-13 mm, 55 mm, 3.2 mm], z: [0, 0, 1], x: [0, 1, 0])
   joint boost_in = fixed(boost_at, boost.foot)
 }
