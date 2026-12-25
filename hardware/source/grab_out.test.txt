@@ -9,11 +9,11 @@
  ],
  "partMaterial": "PETG",
  "madeFor": {
-  "loads": "source=d1rxfp692166136261;axis=z;parts=3iv3f,1,1 4jptr,1,1 4w1e5,1,1 5zqtp,1,1 bpv4o,1,1 gp3ep,1,0 i603r,1,1 ipcly,1,1 nk2mj,1,1 rvjac,1,1 s5nhg,1,1;3iv3f:contact=-41.4,42.8,-39,39 -2,110.7,0.4,38.8 0,25.4,8,11.8;4jptr:contact=-41.4,42.8,-31.2,5.2 -2,110.7,46.3,63.7 0,25.4,3.2,14.8;4w1e5:contact=-41.4,42.8,-41.4,41.4 -2,110.7,40.6,110.7 0,25.4,18.4,25.4;5zqtp:contact=-41.4,42.8,-40,40 -2,110.7,-2,110.7 0,25.4,0,25.4;bpv4o:contact=-41.4,42.8,-17.4,32.6 -2,110.7,2.6,36.6 0,25.4,10.2,20.2;i603r:contact=-41.4,42.8,14.4,36.4 -2,110.7,48.3,69.3 0,25.4,3.2,21;ipcly:contact=-41.4,42.8,-32.2,21.8 -2,110.7,71.2,106.2 0,25.4,3.2,25.2;nk2mj:contact=-41.4,42.8,-41,41.2 -2,110.7,0.4,38.8 0,25.4,9.6,23.6;rvjac:contact=-41.4,42.8,-36.6,-19.4 -2,110.7,1.4,30.4 0,25.4,16,20.8;s5nhg:contact=-41.4,42.8,24.9,31.9 -2,110.7,69.8,95.8 0,25.4,6.1,18.1;5zqtp:material=PETG;case.room @ case.room:mm1:66 @ case.room=66;4w1e5:layout=5800,0,0,75.6,22.9,84.2,112.7,25.4;#=1y3xmt9",
+  "loads": "source=dkr8t0m2166136261;axis=z;parts=3iv3f,1,1 4jptr,1,1 4w1e5,1,1 5zqtp,1,1 bpv4o,1,1 gp3ep,1,0 i603r,1,1 ipcly,1,1 nk2mj,1,1 rvjac,1,1 s5nhg,1,1;3iv3f:contact=-41.4,42.8,-39,39 -2,110.7,0.4,38.8 0,25.4,8,12.6;4jptr:contact=-41.4,42.8,-31.2,5.2 -2,110.7,46.3,63.7 0,25.4,5.7,17.3;4w1e5:contact=-41.4,42.8,-41.4,41.4 -2,110.7,40.6,110.7 0,25.4,18.4,25.4;5zqtp:contact=-41.4,42.8,-40,40 -2,110.7,-2,110.7 0,25.4,0,25.4;bpv4o:contact=-41.4,42.8,-17.4,32.6 -2,110.7,2.6,36.6 0,25.4,10.2,20.2;i603r:contact=-41.4,42.8,14.4,36.4 -2,110.7,48.3,69.3 0,25.4,3.2,21;ipcly:contact=-41.4,42.8,-32.2,21.8 -2,110.7,71.2,106.2 0,25.4,3.2,25.2;nk2mj:contact=-41.4,42.8,-41,41.2 -2,110.7,0.4,38.8 0,25.4,9.6,23.6;rvjac:contact=-41.4,42.8,-36.6,-19.4 -2,110.7,1.4,30.4 0,25.4,16,20.8;s5nhg:contact=-41.4,42.8,24.9,31.9 -2,110.7,69.8,95.8 0,25.4,6.1,18.1;5zqtp:material=PETG;case.room @ case.room:mm1:66 @ case.room=66;4w1e5:layout=5800,0,0,75.6,22.9,84.2,112.7,25.4;#=1sucta3",
   "touches": "0=1;0:5zqtp=1;1=1;1:5zqtp=1;2=0.99;2:5zqtp=0.99;3=1;3:5zqtp=1;4=1;4:5zqtp=1;5=0.39;5:4w1e5=0.35",
   "strength": "formed=",
-  "answer": "source=d1rxfp692166136261;axis=z;solid=3599496652;strength=3424953346;up=[0,0,1];asked=2591745472;seconds=75",
-  "edges": "1u6zdrc=x -9~-1 -39.4~39.4 median min0:-7.25 max:39.4,y 15.6~23.6 0~41.4 median min0:17.35 max:41.4|mount_screws hole [0,0,-1] from [-7.25,17.35,0] to [-2.75,21.85,2] 0t7z-m3x4-139-qhd0-@c026;1q1iegz=x 23~31 -39.4~39.4 median min0:24.75 max:39.4,y 15.6~23.6 0~41.4 median min0:17.35 max:41.4|mount_screws hole [0,0,-1] from [24.75,17.35,0] to [29.25,21.85,2] 0t7z-s0yb-139-zc4n-@kx39;pox2no=x 24.4~32.4 22.6~39.4 median min0:26.15 max:39.4,y 97.5~105.5 96.4~107.2 median min0:99.25 max:107.2|far_screw hole [0,0,-1] from [26.15,99.25,0] to [30.65,103.75,7] 0t7z-lpm3-314-@ld7t;1dr5bff=x -39.1~-33.5 -39.4~-33 median max0:-34.6 min:-39.4,y 92.2~97.8 89.7~100.7 median min0:93.3 max:100.7|small_screw hole [0,0,-1] from [-38,93.3,0] to [-34.6,96.7,6] 0t7z-lpm3-314-@4gn3;343g5x=x -40~40 -40.8~42.8 median max0:-2.75 min1:40.8,y 0~108.6 -1.4~110.1 median max0:21.85 min2:99.25|mount_screws hole [0,0,-1] from [-7.25,17.35,0] to [-2.75,21.85,2] 0t7z-m3x4-139-qhd0-@c026|foot_edge flat [0.71,0,-0.71] from [40.8,28.1,0] to [41.4,105.7,0.6] 0t7z-o4ff-141-dpr0-@bmy2|far_screw hole [0,0,-1] from [26.15,99.25,0] to [30.65,103.75,7] 0t7z-lpm3-314-@ld7t"
+  "answer": "source=dkr8t0m2166136261;axis=z;solid=1692176462;strength=3424953346;up=[0,0,1];asked=3522427649;seconds=66",
+  "edges": "12daaml=x -9~-1 -11.5~11 median min0:-7.25 max:11,y 15.6~23.6 7.6~31.6 median min0:17.35 max:31.6|mount_screws hole [0,0,-1] from [-7.25,17.35,0] to [-2.75,21.85,4] 0t7z-m3x4-279-qhd0-@c026;b1y8o3=x 23~31 13~35.5 median min0:24.75 max:35.5,y 15.6~23.6 7.6~31.6 median min0:17.35 max:31.6|mount_screws hole [0,0,-1] from [24.75,17.35,0] to [29.25,21.85,4] 0t7z-s0yb-279-zc4n-@kx39;pox2no=none;1dr5bff=none;343g5x=none"
  },
  "partBox": [
   [-41.4,-2,0],
@@ -27,7 +27,7 @@
   {
    "name": "Low screw 1",
    "faces": [
-    "wire_way flat [0,0,1] from [-39.4,0,2] to [39.4,41.4,2] 0t7z-lpm3-87-@o9fr"
+    "pack_pad flat [0,0,1] from [-11.5,7.6,4] to [11,31.6,4] 0t7z-m3x4-97-ejug-@fp21"
    ],
    "between": {
     "x": ["-9 mm","-1 mm"],
@@ -37,7 +37,7 @@
   {
    "name": "Low screw 2",
    "faces": [
-    "wire_way flat [0,0,1] from [-39.4,0,2] to [39.4,41.4,2] 0t7z-lpm3-87-@o9fr"
+    "pack_pad flat [0,0,1] from [13,7.6,4] to [35.5,31.6,4] 0t7z-s0yb-97-3583-@fp21"
    ],
    "between": {
     "x": ["23 mm","31 mm"],

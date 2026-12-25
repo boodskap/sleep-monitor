@@ -78,7 +78,9 @@ part "Case" {
 
   // Four screws into the tilted mount: two behind the pack, and two at the far end beside the radar kit
   // why: the far end hangs out over the bed. With the two low screws alone, a pull there would crack the thin floor
-  mount_screws = hole(pack_bay.floor, at: [[-5 mm, 19.6 mm], [27 mm, 19.6 mm]], d: 4.5 mm)
+  sketch pack_pad_plan on pack_bay.floor { pad = rect(49 mm, 24 mm, center: [13 mm, 19.6 mm]) }
+  pack_pad = extrude(pack_pad_plan, 2 mm)
+  mount_screws = hole(pack_pad.top, at: [[-5 mm, 19.6 mm], [27 mm, 19.6 mm]], d: 4.5 mm)
   sketch far_pad_plan on electronics_bay.floor { pad = rect(16.8 mm, 10.8 mm, center: [31 mm, 35.8 mm + room], corner: 1 mm) }
   far_pad = extrude(far_pad_plan, 4 mm)
   far_screw = hole(far_pad.top, at: [[28.4 mm, 35.5 mm + room]], d: 4.5 mm)
@@ -105,7 +107,9 @@ part "Case" {
   sketch fence_plan on electronics_bay.floor {
     left = rect(1.6 mm, 11 mm, center: [kit_x - kit_l / 2 - 1.2 mm, kit_y - 5 mm])
     right = rect(1.6 mm, kit_w - 14 mm, center: [kit_x + kit_l / 2 + 1.2 mm, kit_y])
-    low = rect(24 mm, 1.6 mm, center: [kit_x - 6 mm, kit_y - kit_w / 2 - 1.2 mm])
+    // The circuit board reaches in between these two
+    low_a = rect(9 mm, 1.6 mm, center: [kit_x - 20.1 mm, kit_y - kit_w / 2 - 1.2 mm])
+    low_b = rect(8.8 mm, 1.6 mm, center: [kit_x + 14.8 mm, kit_y - kit_w / 2 - 1.2 mm])
   }
   fence = extrude(fence_plan, 5 mm)
   // Air slots: cool air comes in low at the end wall, and warm air leaves at the top
@@ -113,6 +117,11 @@ part "Case" {
   end_vents = cut(end_vents_plan, depth: 10 mm)
   sketch far_vents_plan on xz(-(41.2 mm + room - 1 mm)) { slots = repeat(rect(12 mm, 2 mm, corner: 0.9 mm), at: [[-22 mm, 8 mm], [-5 mm, 8 mm], [12 mm, 8 mm], [-22 mm, 14 mm], [-5 mm, 14 mm], [12 mm, 14 mm]]) }
   far_vents = cut(far_vents_plan, depth: 10 mm)
+
+  // Four posts for the circuit board, with M2 x 5 mm screws. Hand-wired units don't use them
+  sketch board_posts_plan on electronics_bay.floor { posts = repeat(circle(d: 5 mm), at: [[29.6 mm, 43.9 mm], [-21 mm, 43.9 mm], [-21.5 mm, 55.5 mm], [11.5 mm, 65.9 mm]]) }
+  board_posts = extrude(board_posts_plan, 2.5 mm)
+  board_pilots = hole(board_posts.top, at: [[29.6 mm, 43.9 mm], [-21 mm, 43.9 mm], [-21.5 mm, 55.5 mm], [11.5 mm, 65.9 mm]], d: 1.6 mm, depth: 3.8 mm)
 
   // Way in for the charger's cable. It is open at the top, so that the cable is laid in with its plug on,
   // and the lid closes it. A cable tie just inside keeps it from being pulled out.

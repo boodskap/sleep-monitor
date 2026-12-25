@@ -10,7 +10,7 @@ A small radar box for the wall above an adult's bed. It reports whether somebody
 > - Nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it.
 
 > [!WARNING]
-> **Print files from before 25 December 2026, 23:00 India time, must not be printed or used.** All six parts have changed. In computer tests the first mount, case, lid and bar were too weak to hang over somebody's head, and the first pack shell had no holes for its cover's screws. Don't mix old parts with new ones.
+> **Print files from before 25 December 2026, 23:35 India time, must not be printed or used.** All six parts have changed. In computer tests the first mount, case, lid and bar were too weak to hang over somebody's head, and the first pack had no holes for its cover's screws and a catch that may not have let go. Don't mix old parts with new ones.
 
 | Closed, with its wall mount | Battery pack tipped out |
 |---|---|
@@ -77,8 +77,9 @@ About **₹6,900** before delivery, if you have a spare phone charger and cable.
 | 3 × M2.5 × 8 mm, pan head | Pack cover |
 | 4 × M2.5 × 8 mm, countersunk | Lid |
 | 1 × M2.5 × 12 mm, pan head | Turn bar |
-| 3 × self-tapping 4 × 16 mm, head under 5 mm high | Case to mount: two behind the pack, one under the cable slot |
+| 3 × self-tapping 4 × 16 mm, head under 3.5 mm high | Case to mount: two behind the pack, one under the cable slot |
 | 1 × self-tapping 3 × 20 mm, head at most 6 mm wide | Case to mount, beside the radar kit |
+| 4 × M2 × 5 mm, pan head. A longer one can come through the floor | Only with the circuit board: board to case |
 | 4 × wall screw, 4 mm thick, with plugs for your wall | Mount to the wall |
 
 The radar kit is more than half of the cost, and shops differ a lot. [Probots](https://probots.co.in/seeed-studio-mr60bha2-60ghz-mmwave-breathing-heartbeat-sensor-kit-with-xiao-esp32c6.html) listed a kit under the same name for ₹1,299. Ask them what is in the box: at that price the whole monitor would cost about ₹3,900.
@@ -113,13 +114,13 @@ These are **computer estimates, not tests of a real print**. They are for PETG a
 |---|---|
 | 20 N (about 2 kg) from the battery pack on the turn bar | 2.6 |
 | 20 N on the lid, where the bar is screwed on | 2.3 |
-| 20 N on the case, at the pack's latch | 2.1 |
+| 20 N on the case, at the pack's latch | 2.2 |
 | 50 N (about 5 kg) on the upper end of the case: outward, downward | 3.2, 2.5 |
 | 50 N on the mount: downward, away from the wall, sideways | 3.8, 5.1, 2.9 |
 | 50 N on the charger's cable, tied to the mount | 4.8 |
 | 5 N, more than the unit weighs, on the mount for ten years at 40 °C | 12.5 |
 
-A poor print, whose layers hold badly together, could break at **less than half of these loads**. The screws, the plugs, your wall and a drop were not simulated. Throw away a part with gaps or cracks, and do the pull test in step 13 below.
+A poor print, whose layers hold badly together, could break at **less than half of these loads**. The screws, the plugs, your wall and a drop were not simulated. The pack's own catch and tabs came out at 2.3 and 2.4 with 20 N, but for 40 °C. Throw away a part with gaps or cracks, and do the pull test in step 13 below.
 
 ## Wiring
 
@@ -144,6 +145,43 @@ The two diodes pass on whichever voltage is higher, so the battery takes over at
 
 > [!WARNING]
 > Once the 5 V wire is on the radar kit, leave the kit's own USB sockets empty. Two supplies would push against each other.
+
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above, the step-up board and the loose parts. The two radio boards and the radar kit are the same bought ones, and the program does not change. You can still build the monitor with wires instead.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+**What is different from the wiring:** the step-up converter is on the board and set to 5.0 V by two resistors, so there is no screw to turn. A transistor protects the XIAO and the converter from a battery that is connected the wrong way round. Check the polarity with a meter all the same.
+
+| File in [`hardware/pcb`](hardware/pcb) | For |
+|---|---|
+| [`fabrication/sleep_monitor_gerbers.zip`](hardware/pcb/fabrication/sleep_monitor_gerbers.zip) | The board maker. Order 2 layers, 1.6 mm, lead-free finish |
+| [`sleep_monitor_parts_list.csv`](hardware/pcb/fabrication/sleep_monitor_parts_list.csv), [`sleep_monitor_placement.csv`](hardware/pcb/fabrication/sleep_monitor_placement.csv) | Having the small parts fitted. Fill in the shop's part numbers, and check the direction of each part in the maker's preview |
+| [`sleep_monitor_schematic.pdf`](hardware/pcb/fabrication/sleep_monitor_schematic.pdf), [`sleep_monitor_assembly_drawing.pdf`](hardware/pcb/fabrication/sleep_monitor_assembly_drawing.pdf) | Building and reviewing |
+| `sleep_monitor.kicad_pro` | Changing it in KiCad 9 |
+
+| Plug | Goes to |
+|---|---|
+| `BATTERY`, JST PH with 2 pins: +, − | The contacts in the case's tower |
+| `RADAR`, JST XH with 3 pins: 5V, G, D7 | 5V, GND and D7 of the board inside the radar kit |
+
+To put it together:
+
+1. Solder the small parts, or have the board maker do it. F1, the fuse, is missing in the pictures. Then solder the two sockets and the 470 µF capacitor, with its stripe away from the + mark.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Put the XIAO on, with the wires through the two inner holes. Check that they touch nothing else, solder the 14 pins and the two wires, and cut everything under the board to 2 mm or less.
+3. Solder two 1 × 7 pin rows for the LoRa board. Plug it on **face down, with its button at the end marked BUTTON**. The other way round, the supply is on the wrong pins. Fit the antenna.
+4. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. With the battery and the radar unplugged, power it from USB. Measure 5.0 V between 5V and G at the `RADAR` plug's socket, and load the program. Only then plug in the radar.
+6. Check the battery's polarity with a meter, and plug it in without USB. Whenever you connect both, connect the battery first.
+7. Fasten the board to the four posts in the case with M2 × 5 mm screws. Do all soldering before the battery goes into the case.
+
+Measure your radio boards before you order. We assumed 8.5 mm for the LoRa board's sockets and 1.2 mm for the thickness of both boards. With those, the LoRa board ends 3 mm below the lid.
 
 ## Loading the programs
 
@@ -170,13 +208,13 @@ As sold, it runs a home automation program with Wi-Fi. This step replaces that w
 
 ![Inside of the case: the radar kit at the top, the step-up board and the radio below it, the battery cell and its charger at the bottom](docs/images/inside.png)
 
-1. **Set the step-up board first.** Power it, and turn its small screw until a meter shows 5.0 V between VOUT+ and VOUT−. It can take many turns. Only then connect the radar.
+1. **Set the step-up board first**, if you build with wires. Power it, and turn its small screw until a meter shows 5.0 V between VOUT+ and VOUT−. It can take many turns. Only then connect the radar.
 2. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening.
 3. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself.
 4. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover, and charge the pack through its own USB-C socket until its light shows that it is full.
 5. Open the radar kit and solder its three wires. Close it again, with the wires led out at a side that is free. You may have to file a small notch.
 6. Lay the kit between the low fences on a little thin foam, front up. Which way round does not matter for the fit.
-7. Tape down the step-up board and the radio, with its USB socket toward the cable slot. Lay the LoRa antenna flat along the wall beside the radio, away from the battery and not in front of the radar.
+7. With the circuit board, screw it to its four posts, as described above. Without it, put about 3 mm of foam that doesn't conduct beside the posts, tape the step-up board on top, and tape the radio to the floor. Either way, the USB socket points toward the cable slot. Lay the LoRa antenna flat along the wall beside the radio, away from the battery and not in front of the radar.
 8. **Screw the empty mount to the wall** with four screws, two above and two below, with its deep end up. The case covers the lower two later.
 9. Fasten the case to the mount while the lid is still off: two 4 × 16 mm screws through the floor where the pack goes, one under the cable slot, and the 3 × 20 mm screw beside the radar kit. Take the kit out for a moment if it is in the way. Tighten them by hand only, because they cut their own thread.
 10. Plug the cable into the XIAO nRF52840, lay it into the slot, and put a cable tie round it just inside the wall, so that it cannot be pulled out.
@@ -261,13 +299,13 @@ It is meant as a starting point that a company can take further.
 
 - **Test first:** breathing and pulse against a reference instrument, with many adults of different build, in different positions, with blankets, a ceiling fan and a second person in the bed. Then how often `in_bed` is wrong, the backup time, the warmth inside the case, the radio's range, and how much the printed parts, the screws and the wall really hold.
 - **Decide what it is.** Sold to give health information, it is likely to count as a medical device. In India, ask CDSCO how the Medical Devices Rules, 2017 class it, before you design further. That brings a quality system (ISO 13485), risk management (ISO 14971), electrical safety (IEC 60601-1) and software rules (IEC 62304), and tests with people need ethics approval. Even as a wellness product, its claims must stay within what was measured.
-- **Change the hardware:** the bare radar module with its own clean 3.3 V supply on one circuit board, in place of a kit that contains a second computer. A charger made for standby use, a switch that turns the radar off, and a flame-retardant plastic such as UL 94 V-0.
+- **Change the hardware:** as the next step for the circuit board, one board with its own certified radio module in place of the two radio boards. Then the bare radar module with its own clean 3.3 V supply on one circuit board, in place of a kit that contains a second computer. A charger made for standby use, a switch that turns the radar off, and a flame-retardant plastic such as UL 94 V-0.
 - **Protect the data:** encryption on the home link, consent, and a way to delete readings. In India, look at the Digital Personal Data Protection Act, 2023.
 - **Look into:** WPC equipment type approval for both radios, limits for exposure to radio waves, IEC 62368-1, BIS registration for the cell (IS 16046 Part 2) and the charger, UN 38.3 for shipping the cells, and the rules for battery and electronic waste. Rules change, so ask for the current list.
 
 ## What was checked
 
-The main program compiles and links for the XIAO nRF52840. Its logic was tested on a computer against a pretend radar, with noise on the line, silence and power cuts. In the 3D model, no parts collide, closed or in the positions that we looked at while the pack tips out. The strength of the parts was simulated on a computer, not tested. The screw heads, wires and connectors are not in the model. The small program for the kit's own board was not compiled. The radar's messages were taken from [Seeed's library](https://github.com/Love4yzp/Seeed-mmWave-library), not from a real kit.
+The main program compiles and links for the XIAO nRF52840. Its logic was tested on a computer against a pretend radar, with noise on the line, silence and power cuts. In the 3D model, no parts collide, closed or in the positions that we looked at while the pack tips out. The strength of the parts was simulated on a computer, not tested. The screw heads and wires are not in the model. The circuit board passes KiCad's electrical and design rule checks and fits into the model of the case, but nobody has reviewed, made or tested it. The small program for the kit's own board was not compiled. The radar's messages were taken from [Seeed's library](https://github.com/Love4yzp/Seeed-mmWave-library), not from a real kit.
 
 ## In this repository
 
@@ -276,7 +314,7 @@ The main program compiles and links for the XIAO nRF52840. Its logic was tested 
 | [`firmware/sleep_monitor`](firmware/sleep_monitor) | The program. `sleep_monitor.ino`, `sleep_watch.h` and `radar_reader.h` are about the radar. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`firmware/kit_board_quiet`](firmware/kit_board_quiet) | The small program for the board inside the radar kit |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source`, with its strength tests |
+| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source`, with its strength tests. The circuit board is in `pcb`: `board.py` describes it, and the tool that turns it into the KiCad files is not in this repository |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 
