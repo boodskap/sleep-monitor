@@ -7,7 +7,11 @@ A small radar box for the wall above an adult's bed. It reports whether somebody
 >
 > - **Never use it to watch over a baby, or anybody who is ill, frail or at risk.** It does not warn when breathing slows or stops, and it can't find sleep apnoea or any other illness.
 > - **Don't draw conclusions about your health from it.** Nobody has compared its numbers with a medical instrument. If your sleep, breathing or heartbeat worries you, see a doctor, whatever it shows.
-> - Nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it.
+
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes.
+>
+> **This product works with mains power or safety. Have a qualified person check it before use, and don't rely on it as your only protection.**
 
 > [!WARNING]
 > **Print files from before 25 December 2026, 23:15 India time, must not be printed or used.** All six parts have changed. In computer tests the first mount, case, lid and bar were too weak to hang over somebody's head, and the first pack had no holes for its cover's screws and a catch that may not have let go. Don't mix old parts with new ones.
