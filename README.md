@@ -204,6 +204,8 @@ As sold, it runs a home automation program with Wi-Fi. This step replaces that w
    ```
 4. Open [`firmware/sleep_monitor`](firmware/sleep_monitor), choose **Seeed XIAO nRF52840**, and upload. If the port does not appear, press the reset button twice quickly.
 
+A safety timer starts the chip again if the program stops for 15 minutes. It watches two things: the part that listens to the radar and the part that sends the reports. So neither can stop without being noticed.
+
 ## Putting it together
 
 ![Inside of the case: the radar kit at the top, the step-up board and the radio below it, the battery cell and its charger at the bottom](docs/images/inside.png)

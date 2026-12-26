@@ -7,6 +7,7 @@
 
 uint32_t fakeMs = 0;
 FakePower fakePower = {1};
+FakeWatchdog fakeWatchdog = {};
 FakeScheduler Scheduler;
 FakeSerial Serial1;
 int32_t fakeHold = 10;
@@ -80,6 +81,10 @@ static void run(uint32_t seconds) {
 int main() {
   constexpr uint32_t kMin = 60;
   setup();
+  // The watchdog waits for both: the listening task, which feeds only its own channel, and the main program
+  CHECK(fakeWatchdog.TASKS_START == 1 && fakeWatchdog.RREN == (1u << 0 | 1u << 7) && fakeWatchdog.CRV == 900u * 32768 - 1);
+  listenTask();
+  CHECK(fakeWatchdog.RR[0] == WDT_RR_RR_Reload && fakeWatchdog.RR[7] == 0);
   round();
   CHECK(heard.size() == 1 && heard[0].inBed == 0 && heard[0].breathing == -1 && heard[0].pulse == -1 && heard[0].fault == 0 && heard[0].mains == 1);
 

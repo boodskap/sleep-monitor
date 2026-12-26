@@ -45,9 +45,26 @@ void listenTick() {
   else if (now - chargerAt >= 3000) chargerOn = false;
 }
 
+// Without this task the monitor would go on reporting an empty bed or a silent radar, and nobody
+// would learn why. So the watchdog of sensor_node.h, which watches the main program, watches it too:
+// if either one stops for 15 minutes, the chip starts again. Both have a channel of their own, so
+// neither can cover for the other. Starting it here, before the first report, is early enough:
+// startNodeWatchdog() leaves a watchdog alone that runs already.
+constexpr uint8_t LISTEN_CHANNEL = 0;
+static_assert(LISTEN_CHANNEL != NODE_WATCHDOG_CHANNEL, "each one needs its own channel");
+
+void startWatchdog() {
+  if (NRF_WDT->RUNSTATUS) return;  // it runs on through a restart by the program
+  NRF_WDT->CONFIG = WDT_CONFIG_SLEEP_Run << WDT_CONFIG_SLEEP_Pos;
+  NRF_WDT->CRV = NODE_WATCHDOG_S * 32768UL - 1;
+  NRF_WDT->RREN = 1UL << LISTEN_CHANNEL | 1UL << NODE_WATCHDOG_CHANNEL;
+  NRF_WDT->TASKS_START = 1;
+}
+
 // The serial port keeps only 64 bytes, which fill up in 5.5 ms.
 void listenTask() {
   listenTick();
+  NRF_WDT->RR[LISTEN_CHANNEL] = WDT_RR_RR_Reload;
   delay(2);
 }
 
@@ -100,6 +117,7 @@ void setup() {
   chargerOn = chargerGives5V();
   beginNode();
   watch.begin(millis());
+  startWatchdog();
   Scheduler.startLoop(listenTask, 1024, TASK_PRIO_NORMAL, "listen");
 }
 

@@ -4,6 +4,9 @@
 #include "config.h"
 #include "sensor_link.h"
 
+constexpr uint32_t NODE_WATCHDOG_S = 900;
+constexpr uint8_t NODE_WATCHDOG_CHANNEL = 7;
+
 void prepareSensor();
 void measure(sensorlink::Report& report, float chipC);
 bool reportNow();
