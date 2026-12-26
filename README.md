@@ -18,6 +18,10 @@ A small radar box for the wall above an adult's bed. It reports whether somebody
 
 The case is 84 × 113 × 33 mm with its bar. The mount behind it turns it 45° downward. It covers 80 × 116 mm of the wall, and the whole unit stands out about 11 cm. The charger's cable, which leaves the upper end, is not drawn.
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 ## What it does
 
 - **Reports three things:** `in_bed`, and while somebody lies still in the beam, the usual `breathing` rate and `pulse` of the last five minutes.
@@ -150,9 +154,7 @@ The two diodes pass on whichever voltage is higher, so the battery takes over at
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#sleep-monitor).
 
 The board replaces the wiring above, the step-up board and the loose parts. The two radio boards and the radar kit are the same bought ones, and the program does not change. You can still build the monitor with wires instead.
 
