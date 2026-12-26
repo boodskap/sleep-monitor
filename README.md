@@ -161,6 +161,8 @@ The board replaces the wiring above, the step-up board and the loose parts. The 
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/sleep_monitor_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 **What is different from the wiring:** the step-up converter is on the board and set to 5.0 V by two resistors, so there is no screw to turn. A transistor protects the XIAO and the converter from a battery that is connected the wrong way round. Check the polarity with a meter all the same.
 
 | File in [`hardware/pcb`](hardware/pcb) | For |
